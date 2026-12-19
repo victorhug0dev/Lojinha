@@ -28,6 +28,7 @@ nav a {
   margin: 0 12px; /* é espaço dos lados de cada aba: 0 em cima/embaixo, 12px esquerda/direita */
   text-decoration: none; /* tira aquele sublinhado padrão de link */
   font-weight: bold; /* texto em negrito */
+  color: #333333;
 }
 
 .product-grid {
@@ -70,4 +71,9 @@ footer {
 
 h2 {
   text-align: center;
+}
+nav a.active {
+  color: #1a7f37;
+  border-bottom: 3px solid #1a7f37;
+  padding-bottom: 4px;
 }
