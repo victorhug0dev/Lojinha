@@ -1,10 +1,34 @@
 body {
-  background-color: #f2edbd;
+  background-color: #f2edbd; /* background da pagina */
 }
 /* Esta pegando o id da class */
 .product-card {
-  background-color: #ffffff;
+  background-color: #ffffff; /* background do card */
   padding: 16px; /* espaço entre a borda e o texto dentro do card */
-  margin: 16px; /* espaço fora dos cards, paraa nao se juntarem */
   border-radius: 12px; /* cantos arredondados */
+  width: 220px; /* cada card com 220px de largura */
+}
+header {
+  text-align: center; /* centralizar */
+  padding: 24px; /* espacamento entre os textos */
+}
+
+nav {
+  /* nav esta alterando o menu */
+  text-align: center; /* centralizar */
+  padding: 12px; /* espaços entre os textos menu */
+}
+
+nav a {
+  /* nav a esta alterando o link dentro do menu */
+  margin: 0 12px; /* é espaço dos lados de cada aba: 0 em cima/embaixo, 12px esquerda/direita */
+  text-decoration: none; /* tira aquele sublinhado padrão de link */
+  font-weight: bold; /* texto em negrito */
+}
+
+.product-grid {
+  display: flex; /* coloca os cards um do lado do outro */
+  flex-wrap: wrap; /* quando não couber mais na linha, quebra pra linha de baixo */
+  gap: 16px; /* espaço entre os cards */
+  padding: 16px;
 }
