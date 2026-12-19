@@ -1,0 +1,10 @@
+body {
+  background-color: #f2edbd;
+}
+/* Esta pegando o id da class */
+.product-card {
+  background-color: #ffffff;
+  padding: 16px; /* espaço entre a borda e o texto dentro do card */
+  margin: 16px; /* espaço fora dos cards, paraa nao se juntarem */
+  border-radius: 12px; /* cantos arredondados */
+}
