@@ -1,5 +1,6 @@
 body {
   background-color: #f2edbd; /* background da pagina */
+  font-family: Arial, sans-serif;
 }
 /* Esta pegando o id da class */
 .product-card {
@@ -45,4 +46,9 @@ nav a {
   padding: 10px 16px;
   border-radius: 8px;
   cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 32px; /* separa o rodapé dos cards, pra não ficar grudado */
 }
