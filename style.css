@@ -32,3 +32,17 @@ nav a {
   gap: 16px; /* espaço entre os cards */
   padding: 16px;
 }
+.product-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a7f37;
+}
+
+.buy-button {
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
