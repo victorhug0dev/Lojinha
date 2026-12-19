@@ -77,3 +77,21 @@ nav a.active {
   border-bottom: 3px solid #1a7f37;
   padding-bottom: 4px;
 }
+#product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+#product-form input,
+#product-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}

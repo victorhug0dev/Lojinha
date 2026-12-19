@@ -4,18 +4,33 @@
     <link rel="stylesheet" href="style.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin</title>
+    <title>Painel Admin</title>
   </head>
   <body>
     <header>
       <h1>Lojinha Victor Hugo</h1>
     </header>
     <nav>
-      <a href="index.html" class="active">Inicio</a>
-      <a href="fritos.html" class="active">Fritos</a>
-      <a href="assados.html" class="active">Assados</a>
-      <a href="combos.html" class="active">Combos</a>
+      <a href="index.html">Inicio</a>
+      <a href="fritos.html">Fritos</a>
+      <a href="assados.html">Assados</a>
+      <a href="combos.html">Combos</a>
     </nav>
-    <h2>Inicio</h2>
+    <h2>Painel Admin</h2>
+    <form id="product-form">
+      <label>
+        Nome do produto
+        <input type="text" id="product-name" placeholder="Ex.: Coxinha" />
+      </label>
+      <label>
+        Categoria
+        <select id="product-category">
+          <option value="fritos">Fritos</option>
+          <option value="assados">Assados</option>
+          <option value="combos">Combos</option>
+        </select>
+      </label>
+      <button type="submit">Adicionar produto</button>
+    </form>
   </body>
 </html>
