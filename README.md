@@ -1,22 +1,27 @@
 # Lojinha
 
-This is a small storefront website I'm building to learn HTML, CSS and JavaScript.
+Este é um site de lanchonete que estou construindo para aprender HTML e CSS.
 
-The idea is simple: a page showing products, with an admin panel where I can add and remove items.
+Começou como uma vitrine simples e hoje tem páginas de categorias,
+cards de produtos com foto e uma página de painel admin.
 
-## What I'm building
+## O que tem
 
-- Product showcase
-- Admin panel
-- WhatsApp button on each product
+- Página inicial com banner e produtos em destaque
+- Páginas de categorias: Fritos, Assados e Combos
+- Cards de produtos com foto, descrição, preço e quantidade
+- Painel admin com formulário para adicionar produtos
+- Aba destacada e efeito ao passar o mouse nos cards
 
-## Progress
+## Progresso
 
-- [x] Initial page structure
-- [ ] Product grid
-- [ ] Admin panel
-- [ ] WhatsApp button
+- [x] Estrutura das páginas com cabeçalho e navegação
+- [x] Páginas de categorias
+- [x] Cards de produtos com foto
+- [x] Formulário do painel admin
+- [ ] Fazer o botão de comprar funcionar com JavaScript
+- [ ] Adicionar produtos pelo painel admin
 
-## How to run
+## Como abrir
 
-Just open `index.html` in the browser.
+É só abrir o `index.html` no navegador.
