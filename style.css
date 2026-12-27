@@ -9,10 +9,12 @@ body {
 
 /* Esta pegando o id da class */
 .product-card {
-  background-color: #ffffff; /* background do card */
-  padding: 16px; /* espaço entre a borda e o texto dentro do card */
-  border-radius: 12px; /* cantos arredondados */
-  width: 220px; /* cada card com 220px de largura */
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  width: 220px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -170,4 +172,15 @@ nav a.active {
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
+}
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: #1a7f37;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 999px;
 }
