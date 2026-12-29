@@ -113,7 +113,8 @@ nav a.active {
   padding-bottom: 4px;
 }
 
-#product-form {
+#product-form,
+#login-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -125,7 +126,8 @@ nav a.active {
 }
 
 #product-form input,
-#product-form select {
+#product-form select,
+#login-section input {
   width: 100%;
   padding: 10px;
   border: 1px solid #cccccc;
@@ -199,4 +201,7 @@ nav a.active {
   font-weight: bold;
   padding: 4px 8px;
   border-radius: 999px;
+}
+#login-section {
+  margin-bottom: 24px;
 }
