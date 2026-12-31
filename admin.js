@@ -5,11 +5,13 @@ const passwordInput = document.getElementById("admin-password");
 const loginMessage = document.getElementById("login-message");
 const loginSection = document.getElementById("login-section");
 const productForm = document.getElementById("product-form");
+const categoryForm = document.getElementById("category-form");
 const successPopup = document.getElementById("success-popup");
 const adminProducts = document.getElementById("admin-products");
 const correctPassword = "lojinha123";
 
 productForm.style.display = "none";
+categoryForm.style.display = "none";
 adminProducts.style.display = "none";
 
 loginButton.addEventListener("click", function () {
@@ -19,6 +21,7 @@ loginButton.addEventListener("click", function () {
     loginMessage.textContent = "Bem-vindo ao painel!";
     loginSection.style.display = "none";
     productForm.style.display = "flex";
+    categoryForm.style.display = "flex";
     adminProducts.style.display = "block";
     successPopup.style.display = "flex";
     setTimeout(function () {
@@ -105,7 +108,64 @@ function saveProducts() {
   localStorage.setItem("lojinha-products", JSON.stringify(products));
 }
 
+const savedCategories = localStorage.getItem("lojinha-categories");
+
+let categories = savedCategories
+  ? JSON.parse(savedCategories)
+  : [
+      { value: "fritos", label: "Fritos" },
+      { value: "assados", label: "Assados" },
+      { value: "combos", label: "Combos" },
+    ];
+
+function saveCategories() {
+  localStorage.setItem("lojinha-categories", JSON.stringify(categories));
+}
+
+function renderCategoryOptions() {
+  const select = document.getElementById("product-category");
+  select.innerHTML = "";
+
+  categories.forEach(function (category) {
+    const option = document.createElement("option");
+    option.value = category.value;
+    option.textContent = category.label;
+    select.appendChild(option);
+  });
+}
+
+renderCategoryOptions();
+
+categoryForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const label = document.getElementById("new-category").value.trim();
+  if (label === "") {
+    return;
+  }
+
+  const value = label
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+
+  const alreadyExists = categories.some(function (category) {
+    return category.value === value;
+  });
+
+  if (!alreadyExists) {
+    categories.push({ value: value, label: label });
+    saveCategories();
+    renderCategoryOptions();
+  }
+
+  document.getElementById("product-category").value = value;
+  categoryForm.reset();
+});
+
 let editingIndex = null;
+let pendingDeleteIndex = null;
 
 function renderProducts() {
   productList.innerHTML = "";
@@ -145,16 +205,15 @@ function renderProducts() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     card.appendChild(editButton);
+
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "✕";
     deleteButton.className = "delete-button";
     deleteButton.addEventListener("click", function () {
-      const confirmed = confirm("Excluir " + product.name + "?");
-      if (confirmed) {
-        products.splice(index, 1);
-        renderProducts();
-        saveProducts();
-      }
+      pendingDeleteIndex = index;
+      document.getElementById("delete-message").textContent =
+        "Excluir " + product.name + "?";
+      document.getElementById("delete-popup").style.display = "flex";
     });
     card.appendChild(deleteButton);
 
@@ -192,4 +251,21 @@ productForm.addEventListener("submit", function (event) {
   saveProducts();
   productForm.reset();
   document.getElementById("image-preview").style.display = "none";
+});
+
+document
+  .getElementById("delete-confirm")
+  .addEventListener("click", function () {
+    if (pendingDeleteIndex !== null) {
+      products.splice(pendingDeleteIndex, 1);
+      pendingDeleteIndex = null;
+      renderProducts();
+      saveProducts();
+    }
+    document.getElementById("delete-popup").style.display = "none";
+  });
+
+document.getElementById("delete-cancel").addEventListener("click", function () {
+  pendingDeleteIndex = null;
+  document.getElementById("delete-popup").style.display = "none";
 });
