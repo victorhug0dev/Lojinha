@@ -335,3 +335,67 @@ nav a.active {
   font-weight: bold;
   cursor: pointer;
 }
+/* ===== Admin organizado ===== */
+#login-section,
+#product-form,
+#category-form {
+  max-width: 440px;
+  margin: 24px auto;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#login-section h2,
+#category-form h2 {
+  margin: 0;
+  text-align: center;
+  color: #1a7f37;
+}
+
+#login-section label,
+#product-form label,
+#category-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+}
+
+#login-section input,
+#product-form input,
+#product-form select,
+#category-form input {
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #ffffff;
+}
+
+#login-section input:focus,
+#product-form input:focus,
+#product-form select:focus,
+#category-form input:focus {
+  outline: none;
+  border-color: #1a7f37;
+  box-shadow: 0 0 0 3px rgba(26, 127, 55, 0.15);
+}
+
+#admin-products h2 {
+  text-align: center;
+  color: #1a7f37;
+  margin: 40px 0 8px;
+}
+
+#login-message {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #d32f2f;
+}
