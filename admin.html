@@ -39,7 +39,29 @@
           <option value="combos">Combos</option>
         </select>
       </label>
-      <button type="submit">Adicionar produto</button>
+      <label>
+        Descrição
+        <input
+          type="text"
+          id="product-description"
+          placeholder="Ex.: Carne, Frango"
+        />
+      </label>
+      <label>
+        Preço
+        <input
+          type="number"
+          id="product-price"
+          placeholder="Ex.: 6.00"
+          step="0.01"
+        />
+      </label>
+      <label>
+        Foto do produto
+        <input type="file" id="product-image" accept="image/*" />
+      </label>
+      <img id="image-preview" alt="Prévia da foto" style="display: none" />
+      <button type="submit" class="buy-button">Adicionar produto</button>
     </form>
     <div id="success-popup">
       <div class="popup-box">
