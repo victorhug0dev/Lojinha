@@ -237,3 +237,15 @@ nav a.active {
   justify-content: center;
   align-items: center;
 }
+#admin-products {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+#product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
