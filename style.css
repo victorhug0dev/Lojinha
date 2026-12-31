@@ -262,3 +262,16 @@ nav a.active {
   border-radius: 999px;
   cursor: pointer;
 }
+#product-form {
+  position: relative;
+}
+
+#image-preview {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  position: absolute;
+  left: calc(100% + 16px);
+  top: 0;
+}

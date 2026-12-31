@@ -6,9 +6,11 @@ const loginMessage = document.getElementById("login-message");
 const loginSection = document.getElementById("login-section");
 const productForm = document.getElementById("product-form");
 const successPopup = document.getElementById("success-popup");
+const adminProducts = document.getElementById("admin-products");
 const correctPassword = "lojinha123";
 
 productForm.style.display = "none";
+adminProducts.style.display = "none";
 
 loginButton.addEventListener("click", function () {
   const typedPassword = passwordInput.value;
@@ -17,6 +19,7 @@ loginButton.addEventListener("click", function () {
     loginMessage.textContent = "Bem-vindo ao painel!";
     loginSection.style.display = "none";
     productForm.style.display = "flex";
+    adminProducts.style.display = "block";
     successPopup.style.display = "flex";
     setTimeout(function () {
       successPopup.style.display = "none";
@@ -28,71 +31,79 @@ loginButton.addEventListener("click", function () {
 
 const productList = document.getElementById("product-list");
 
-const products = [
-  {
-    name: "Coxinha",
-    category: "fritos",
-    description: "Carne, Frango",
-    price: 6,
-    image: "images/coxinha.jpg",
-  },
-  {
-    name: "Pastel",
-    category: "fritos",
-    description: "Queijo, Carne, Frango, Carne/Queijo",
-    price: 10,
-    image: "images/pastel.jpg",
-  },
-  {
-    name: "Kibe",
-    category: "fritos",
-    description: "Carne",
-    price: 6,
-    image: "images/kibe.jpg",
-  },
-  {
-    name: "Esfiha",
-    category: "assados",
-    description: "Carne, Frango",
-    price: 7,
-    image: "images/esfiha.jpg",
-  },
-  {
-    name: "Empada",
-    category: "assados",
-    description: "Frango",
-    price: 8,
-    image: "images/empada.jpg",
-  },
-  {
-    name: "Pão de queijo",
-    category: "assados",
-    description: "Queijo",
-    price: 5,
-    image: "images/pao-de-queijo.jpg",
-  },
-  {
-    name: "Combo Coxinha",
-    category: "combos",
-    description: "Coxinha + refrigerante",
-    price: 12,
-    image: "images/combo-coxinha.jpg",
-  },
-  {
-    name: "Combo Pastel",
-    category: "combos",
-    description: "Pastel + suco",
-    price: 16,
-    image: "images/combo-pastel.jpg",
-  },
-  {
-    name: "Combo Família",
-    category: "combos",
-    description: "10 salgados variados + refri 2L",
-    price: 45,
-    image: "images/combo-familia.jpg",
-  },
-];
+const savedProducts = localStorage.getItem("lojinha-products");
+
+let products = savedProducts
+  ? JSON.parse(savedProducts)
+  : [
+      {
+        name: "Coxinha",
+        category: "fritos",
+        description: "Carne, Frango",
+        price: 6,
+        image: "images/coxinha.jpg",
+      },
+      {
+        name: "Pastel",
+        category: "fritos",
+        description: "Queijo, Carne, Frango, Carne/Queijo",
+        price: 10,
+        image: "images/pastel.jpg",
+      },
+      {
+        name: "Kibe",
+        category: "fritos",
+        description: "Carne",
+        price: 6,
+        image: "images/kibe.jpg",
+      },
+      {
+        name: "Esfiha",
+        category: "assados",
+        description: "Carne, Frango",
+        price: 7,
+        image: "images/esfiha.jpg",
+      },
+      {
+        name: "Empada",
+        category: "assados",
+        description: "Frango",
+        price: 8,
+        image: "images/empada.jpg",
+      },
+      {
+        name: "Pão de queijo",
+        category: "assados",
+        description: "Queijo",
+        price: 5,
+        image: "images/pao-de-queijo.jpg",
+      },
+      {
+        name: "Combo Coxinha",
+        category: "combos",
+        description: "Coxinha + refrigerante",
+        price: 12,
+        image: "images/combo-coxinha.jpg",
+      },
+      {
+        name: "Combo Pastel",
+        category: "combos",
+        description: "Pastel + suco",
+        price: 16,
+        image: "images/combo-pastel.jpg",
+      },
+      {
+        name: "Combo Família",
+        category: "combos",
+        description: "10 salgados variados + refri 2L",
+        price: 45,
+        image: "images/combo-familia.jpg",
+      },
+    ];
+
+function saveProducts() {
+  localStorage.setItem("lojinha-products", JSON.stringify(products));
+}
 
 let editingIndex = null;
 
@@ -128,6 +139,9 @@ function renderProducts() {
       document.getElementById("product-description").value =
         product.description;
       document.getElementById("product-price").value = product.price;
+      const imagePreview = document.getElementById("image-preview");
+      imagePreview.src = product.image;
+      imagePreview.style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     card.appendChild(editButton);
@@ -163,5 +177,7 @@ productForm.addEventListener("submit", function (event) {
   }
 
   renderProducts();
+  saveProducts();
   productForm.reset();
+  document.getElementById("image-preview").style.display = "none";
 });
