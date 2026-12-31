@@ -145,6 +145,18 @@ function renderProducts() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     card.appendChild(editButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "✕";
+    deleteButton.className = "delete-button";
+    deleteButton.addEventListener("click", function () {
+      const confirmed = confirm("Excluir " + product.name + "?");
+      if (confirmed) {
+        products.splice(index, 1);
+        renderProducts();
+        saveProducts();
+      }
+    });
+    card.appendChild(deleteButton);
 
     productList.appendChild(card);
   });

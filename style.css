@@ -275,3 +275,17 @@ nav a.active {
   left: calc(100% + 16px);
   top: 0;
 }
+.delete-button {
+  position: absolute;
+  top: 8px;
+  right: 72px;
+  width: 28px;
+  height: 28px;
+  background-color: #d32f2f;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 50%;
+  cursor: pointer;
+}

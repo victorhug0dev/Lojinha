@@ -1,17 +1,24 @@
 <!doctype html>
 <html lang="pt-br">
   <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/logo.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fritos</title>
+    <title>Fritos - Lojinha</title>
   </head>
   <body>
     <header>
       <div class="title-container">
         <h1 class="titulo">Lojinha Victor Hugo</h1>
       </div>
-      <img src="images/logo-lojinha.png" alt="Logo da Lojinha" class="logo" />
+      <img src="images/logo.png" alt="Logo da Lojinha" class="logo" />
     </header>
     <nav>
       <a href="index.html">Inicio</a>
@@ -19,54 +26,14 @@
       <a href="assados.html">Assados</a>
       <a href="combos.html">Combos</a>
     </nav>
-    <section class="banner">
-      <h2>Salgados fresquinhos, feitos na hora!</h2>
-      <p>Peça pelo WhatsApp e receba em casa</p>
-    </section>
     <h2>Fritos</h2>
-    <section class="product-grid">
-      <!-- Cada produto é um article -->
-      <article class="product-card">
-        <img src="images/coxinha.jpg" alt="Coxinha" class="product-image" />
-        <h3>Coxinha</h3>
-        <p>Carne, Frango</p>
-        <p class="product-price">R$ 6,00</p>
-        <label>
-          Quantidade
-          <input type="number" class="product-quantity" min="1" value="1" />
-        </label>
-        <button class="buy-button">Comprar no WhatsApp</button>
-      </article>
-
-      <article class="product-card">
-        <img src="images/pastel.jpg" alt="Pastel" class="product-image" />
-        <h3>Pastel</h3>
-        <p>Queijo, Carne, Frango, Carne/Queijo</p>
-        <p class="product-price">R$ 10,00</p>
-        <label>
-          Quantidade
-          <input type="number" class="product-quantity" min="1" value="1" />
-        </label>
-        <button class="buy-button">Comprar no WhatsApp</button>
-      </article>
-
-      <article class="product-card">
-        <img src="images/kibe.jpg" alt="Kibe" class="product-image" />
-        <h3>Kibe</h3>
-        <p>Carne</p>
-        <p class="product-price">R$ 6,00</p>
-        <label>
-          Quantidade
-          <input type="number" class="product-quantity" min="1" value="1" />
-        </label>
-        <button class="buy-button">Comprar no WhatsApp</button>
-      </article>
-    </section>
+    <section class="product-grid" id="product-grid"></section>
     <footer>
       <p>Lojinha Victor Hugo</p>
       <p>Aberto de segunda a sábado, das 8h às 18h</p>
       <p>Pedidos pelo WhatsApp</p>
       <p><a href="admin.html">Painel admin</a></p>
     </footer>
+    <script src="loja.js"></script>
   </body>
 </html>
