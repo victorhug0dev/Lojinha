@@ -249,3 +249,16 @@ nav a.active {
   gap: 16px;
   justify-content: center;
 }
+.edit-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #1a7f37;
+  color: #ffffff;
+  border: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
