@@ -191,7 +191,7 @@ document.addEventListener("click", function (event) {
   saveCart();
   renderCart();
 
-  button.textContent = "Adicionado ✓";
+  button.textContent = "Adicionado";
   setTimeout(function () {
     button.textContent = "Adicionar";
   }, 1200);

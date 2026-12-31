@@ -812,3 +812,101 @@ footer {
   margin-top: 24px;
   padding: 32px 16px;
 }
+footer {
+  padding: 20px 16px;
+  margin-top: 32px;
+}
+
+footer p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+footer p:first-child {
+  font-size: 16px;
+}
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+  header {
+    padding: 14px 12px 0;
+  }
+
+  .titulo {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  nav {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  nav a {
+    padding: 7px 13px;
+    font-size: 14px;
+  }
+
+  .banner {
+    margin: 10px 12px 4px;
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin: 20px 0 14px;
+  }
+
+  .product-grid {
+    padding: 0 14px 90px;
+    gap: 16px;
+  }
+
+  .product-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .product-image {
+    height: 180px;
+  }
+
+  #cart-button {
+    top: auto;
+    bottom: 14px;
+    right: 14px;
+    left: 14px;
+    padding: 14px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .cart-box {
+    padding: 22px 18px;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr 88px 76px 18px;
+    font-size: 14px;
+  }
+}
+.product-grid {
+  align-items: stretch;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card p {
+  min-height: 38px;
+}
+
+.card-controls {
+  margin-top: auto;
+}
