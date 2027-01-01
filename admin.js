@@ -43,7 +43,7 @@ let products = savedProducts
   : [
       {
         name: "Coxinha",
-        categories: ["fritos"],
+        categories: ["inicio", "fritos"],
         description: "Carne, Frango",
         price: 6,
         image: "images/coxinha.jpg",
@@ -122,17 +122,27 @@ const savedCategories = localStorage.getItem("lojinha-categories");
 let categories = savedCategories
   ? JSON.parse(savedCategories)
   : [
+      { value: "inicio", label: "Inicio" },
       { value: "fritos", label: "Fritos" },
       { value: "assados", label: "Assados" },
       { value: "combos", label: "Combos" },
     ];
+
+// Inicio sempre existe como categoria
+if (
+  !categories.some(function (category) {
+    return category.value === "inicio";
+  })
+) {
+  categories.unshift({ value: "inicio", label: "Inicio" });
+  saveCategories();
+}
 
 function saveCategories() {
   localStorage.setItem("lojinha-categories", JSON.stringify(categories));
 }
 
 function renderCategoryOptions() {
-  // Caixinhas de marcar no formulário do produto
   const checksBox = document.getElementById("product-categories");
   checksBox.innerHTML = "";
 
@@ -150,7 +160,6 @@ function renderCategoryOptions() {
     checksBox.appendChild(label);
   });
 
-  // Pílulas com excluir na caixinha Categorias
   const categoryList = document.getElementById("category-list");
   categoryList.innerHTML = "";
 
@@ -262,6 +271,16 @@ document
 function createProductCard(product, index) {
   const card = document.createElement("article");
   card.className = "product-card";
+
+  const categoryTags = product.categories
+    .map(function (value) {
+      const found = categories.find(function (category) {
+        return category.value === value;
+      });
+      return found ? found.label : value;
+    })
+    .join(" · ");
+
   card.innerHTML =
     '<img src="' +
     product.image +
@@ -276,6 +295,9 @@ function createProductCard(product, index) {
     "</p>" +
     '<p class="product-price">R$ ' +
     product.price.toFixed(2).replace(".", ",") +
+    "</p>" +
+    '<p class="product-categories">' +
+    categoryTags +
     "</p>";
 
   const editButton = document.createElement("button");

@@ -3,6 +3,7 @@ const savedCategoriesMenu = localStorage.getItem("lojinha-categories");
 const menuCategories = savedCategoriesMenu
   ? JSON.parse(savedCategoriesMenu)
   : [
+      { value: "inicio", label: "Inicio" },
       { value: "fritos", label: "Fritos" },
       { value: "assados", label: "Assados" },
       { value: "combos", label: "Combos" },
@@ -21,18 +22,22 @@ nav.appendChild(homeLink);
 
 const currentCategory = new URLSearchParams(window.location.search).get("c");
 
-menuCategories.forEach(function (category) {
-  const link = document.createElement("a");
-  link.href = "categoria.html?c=" + category.value;
-  link.textContent = category.label;
+menuCategories
+  .filter(function (category) {
+    return category.value !== "inicio";
+  })
+  .forEach(function (category) {
+    const link = document.createElement("a");
+    link.href = "categoria.html?c=" + category.value;
+    link.textContent = category.label;
 
-  const isCurrentPage =
-    window.location.pathname.endsWith(category.value + ".html") ||
-    currentCategory === category.value;
+    const isCurrentPage =
+      window.location.pathname.endsWith(category.value + ".html") ||
+      currentCategory === category.value;
 
-  if (isCurrentPage) {
-    link.className = "active";
-  }
+    if (isCurrentPage) {
+      link.className = "active";
+    }
 
-  nav.appendChild(link);
-});
+    nav.appendChild(link);
+  });

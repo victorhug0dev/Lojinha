@@ -6,7 +6,7 @@ const lojaProducts = savedProductsLoja
   : [
       {
         name: "Coxinha",
-        categories: ["fritos"],
+        categories: ["inicio", "fritos"],
         description: "Carne, Frango",
         price: 6,
         image: "images/coxinha.jpg",
@@ -72,6 +72,7 @@ const lojaProducts = savedProductsLoja
 const lojaCategories = savedCategoriesLoja
   ? JSON.parse(savedCategoriesLoja)
   : [
+      { value: "inicio", label: "Inicio" },
       { value: "fritos", label: "Fritos" },
       { value: "assados", label: "Assados" },
       { value: "combos", label: "Combos" },
@@ -83,6 +84,11 @@ let pageCategory = new URLSearchParams(window.location.search).get("c");
 if (!pageCategory) {
   const fileName = window.location.pathname.split("/").pop();
   pageCategory = fileName.replace(".html", "");
+}
+
+// A página inicial se chama index, a categoria se chama inicio
+if (pageCategory === "index") {
+  pageCategory = "inicio";
 }
 
 const categoryInfo = lojaCategories.find(function (category) {
