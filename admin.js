@@ -23,6 +23,8 @@ loginButton.addEventListener("click", function () {
     productForm.style.display = "flex";
     categoryForm.style.display = "flex";
     adminProducts.style.display = "block";
+    renderCategoryOptions();
+    renderProducts();
     successPopup.style.display = "flex";
     setTimeout(function () {
       successPopup.style.display = "none";
@@ -41,68 +43,75 @@ let products = savedProducts
   : [
       {
         name: "Coxinha",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Carne, Frango",
         price: 6,
         image: "images/coxinha.jpg",
       },
       {
         name: "Pastel",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Queijo, Carne, Frango, Carne/Queijo",
         price: 10,
         image: "images/pastel.jpg",
       },
       {
         name: "Kibe",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Carne",
         price: 6,
         image: "images/kibe.jpg",
       },
       {
         name: "Esfiha",
-        category: "assados",
+        categories: ["assados"],
         description: "Carne, Frango",
         price: 7,
         image: "images/esfiha.jpg",
       },
       {
         name: "Empada",
-        category: "assados",
+        categories: ["assados"],
         description: "Frango",
         price: 8,
         image: "images/empada.jpg",
       },
       {
         name: "Pão de queijo",
-        category: "assados",
+        categories: ["assados"],
         description: "Queijo",
         price: 5,
         image: "images/pao-de-queijo.jpg",
       },
       {
         name: "Combo Coxinha",
-        category: "combos",
+        categories: ["combos"],
         description: "Coxinha + refrigerante",
         price: 12,
         image: "images/combo-coxinha.jpg",
       },
       {
         name: "Combo Pastel",
-        category: "combos",
+        categories: ["combos"],
         description: "Pastel + suco",
         price: 16,
         image: "images/combo-pastel.jpg",
       },
       {
         name: "Combo Família",
-        category: "combos",
+        categories: ["combos"],
         description: "10 salgados variados + refri 2L",
         price: 45,
         image: "images/combo-familia.jpg",
       },
     ];
+
+// Produtos antigos guardavam uma categoria só: vira lista
+products.forEach(function (product) {
+  if (!product.categories) {
+    product.categories = [product.category];
+  }
+});
 
 function saveProducts() {
   localStorage.setItem("lojinha-products", JSON.stringify(products));
@@ -123,16 +132,25 @@ function saveCategories() {
 }
 
 function renderCategoryOptions() {
-  const select = document.getElementById("product-category");
-  select.innerHTML = "";
+  // Caixinhas de marcar no formulário do produto
+  const checksBox = document.getElementById("product-categories");
+  checksBox.innerHTML = "";
 
   categories.forEach(function (category) {
-    const option = document.createElement("option");
-    option.value = category.value;
-    option.textContent = category.label;
-    select.appendChild(option);
+    const label = document.createElement("label");
+    label.className = "category-check";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = category.value;
+    checkbox.className = "product-category-check";
+
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(category.label));
+    checksBox.appendChild(label);
   });
 
+  // Pílulas com excluir na caixinha Categorias
   const categoryList = document.getElementById("category-list");
   categoryList.innerHTML = "";
 
@@ -147,7 +165,7 @@ function renderCategoryOptions() {
     deleteButton.className = "category-delete";
     deleteButton.addEventListener("click", function () {
       const hasProducts = products.some(function (product) {
-        return product.category === category.value;
+        return product.categories.includes(category.value);
       });
 
       if (hasProducts) {
@@ -162,6 +180,7 @@ function renderCategoryOptions() {
       categories.splice(index, 1);
       saveCategories();
       renderCategoryOptions();
+      renderProducts();
     });
 
     chip.appendChild(deleteButton);
@@ -193,9 +212,9 @@ categoryForm.addEventListener("submit", function (event) {
     categories.push({ value: value, label: label });
     saveCategories();
     renderCategoryOptions();
+    renderProducts();
   }
 
-  document.getElementById("product-category").value = value;
   categoryForm.reset();
 });
 
@@ -240,58 +259,91 @@ document
     reader.readAsDataURL(file);
   });
 
+function createProductCard(product, index) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.innerHTML =
+    '<img src="' +
+    product.image +
+    '" alt="' +
+    product.name +
+    '" class="product-image" />' +
+    "<h3>" +
+    product.name +
+    "</h3>" +
+    "<p>" +
+    product.description +
+    "</p>" +
+    '<p class="product-price">R$ ' +
+    product.price.toFixed(2).replace(".", ",") +
+    "</p>";
+
+  const editButton = document.createElement("button");
+  editButton.textContent = "Editar";
+  editButton.className = "edit-button";
+  editButton.addEventListener("click", function () {
+    editingIndex = index;
+    selectedImage = null;
+    document.getElementById("product-name").value = product.name;
+    document.getElementById("product-description").value = product.description;
+    document.getElementById("product-price").value = product.price;
+
+    document
+      .querySelectorAll(".product-category-check")
+      .forEach(function (checkbox) {
+        checkbox.checked = product.categories.includes(checkbox.value);
+      });
+
+    const imagePreview = document.getElementById("image-preview");
+    imagePreview.src = product.image;
+    imagePreview.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  card.appendChild(editButton);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "✕";
+  deleteButton.className = "delete-button";
+  deleteButton.addEventListener("click", function () {
+    pendingDeleteIndex = index;
+    document.getElementById("delete-message").textContent =
+      "Excluir " + product.name + "?";
+    document.getElementById("delete-popup").style.display = "flex";
+  });
+  card.appendChild(deleteButton);
+
+  return card;
+}
+
 function renderProducts() {
   productList.innerHTML = "";
 
-  products.forEach(function (product, index) {
-    const card = document.createElement("article");
-    card.className = "product-card";
-    card.innerHTML =
-      '<img src="' +
-      product.image +
-      '" alt="' +
-      product.name +
-      '" class="product-image" />' +
-      "<h3>" +
-      product.name +
-      "</h3>" +
-      "<p>" +
-      product.description +
-      "</p>" +
-      '<p class="product-price">R$ ' +
-      product.price.toFixed(2).replace(".", ",") +
-      "</p>";
+  categories.forEach(function (category) {
+    const categoryProducts = products
+      .map(function (product, index) {
+        return { product: product, index: index };
+      })
+      .filter(function (item) {
+        return item.product.categories.includes(category.value);
+      });
 
-    const editButton = document.createElement("button");
-    editButton.textContent = "Editar";
-    editButton.className = "edit-button";
-    editButton.addEventListener("click", function () {
-      editingIndex = index;
-      selectedImage = null;
-      document.getElementById("product-name").value = product.name;
-      document.getElementById("product-category").value = product.category;
-      document.getElementById("product-description").value =
-        product.description;
-      document.getElementById("product-price").value = product.price;
-      const imagePreview = document.getElementById("image-preview");
-      imagePreview.src = product.image;
-      imagePreview.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (categoryProducts.length === 0) {
+      return;
+    }
+
+    const title = document.createElement("h3");
+    title.className = "admin-category-title";
+    title.textContent = category.label;
+    productList.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "admin-category-grid";
+
+    categoryProducts.forEach(function (item) {
+      grid.appendChild(createProductCard(item.product, item.index));
     });
-    card.appendChild(editButton);
 
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "✕";
-    deleteButton.className = "delete-button";
-    deleteButton.addEventListener("click", function () {
-      pendingDeleteIndex = index;
-      document.getElementById("delete-message").textContent =
-        "Excluir " + product.name + "?";
-      document.getElementById("delete-popup").style.display = "flex";
-    });
-    card.appendChild(deleteButton);
-
-    productList.appendChild(card);
+    productList.appendChild(grid);
   });
 }
 
@@ -301,21 +353,34 @@ productForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const name = document.getElementById("product-name").value;
-  const category = document.getElementById("product-category").value;
   const description = document.getElementById("product-description").value;
   const price = Number(document.getElementById("product-price").value);
+
+  const selectedCategories = [];
+  document
+    .querySelectorAll(".product-category-check")
+    .forEach(function (checkbox) {
+      if (checkbox.checked) {
+        selectedCategories.push(checkbox.value);
+      }
+    });
+
+  if (selectedCategories.length === 0) {
+    alert("Marca pelo menos uma categoria pro produto.");
+    return;
+  }
 
   if (editingIndex === null) {
     products.push({
       name: name,
-      category: category,
+      categories: selectedCategories,
       description: description,
       price: price,
       image: selectedImage || "images/coxinha.jpg",
     });
   } else {
     products[editingIndex].name = name;
-    products[editingIndex].category = category;
+    products[editingIndex].categories = selectedCategories;
     products[editingIndex].description = description;
     products[editingIndex].price = price;
     if (selectedImage) {

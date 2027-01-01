@@ -6,63 +6,63 @@ const lojaProducts = savedProductsLoja
   : [
       {
         name: "Coxinha",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Carne, Frango",
         price: 6,
         image: "images/coxinha.jpg",
       },
       {
         name: "Pastel",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Queijo, Carne, Frango, Carne/Queijo",
         price: 10,
         image: "images/pastel.jpg",
       },
       {
         name: "Kibe",
-        category: "fritos",
+        categories: ["fritos"],
         description: "Carne",
         price: 6,
         image: "images/kibe.jpg",
       },
       {
         name: "Esfiha",
-        category: "assados",
+        categories: ["assados"],
         description: "Carne, Frango",
         price: 7,
         image: "images/esfiha.jpg",
       },
       {
         name: "Empada",
-        category: "assados",
+        categories: ["assados"],
         description: "Frango",
         price: 8,
         image: "images/empada.jpg",
       },
       {
         name: "Pão de queijo",
-        category: "assados",
+        categories: ["assados"],
         description: "Queijo",
         price: 5,
         image: "images/pao-de-queijo.jpg",
       },
       {
         name: "Combo Coxinha",
-        category: "combos",
+        categories: ["combos"],
         description: "Coxinha + refrigerante",
         price: 12,
         image: "images/combo-coxinha.jpg",
       },
       {
         name: "Combo Pastel",
-        category: "combos",
+        categories: ["combos"],
         description: "Pastel + suco",
         price: 16,
         image: "images/combo-pastel.jpg",
       },
       {
         name: "Combo Família",
-        category: "combos",
+        categories: ["combos"],
         description: "10 salgados variados + refri 2L",
         price: 45,
         image: "images/combo-familia.jpg",
@@ -99,7 +99,8 @@ const productGrid = document.getElementById("product-grid");
 
 lojaProducts
   .filter(function (product) {
-    return product.category === pageCategory;
+    const productCategories = product.categories || [product.category];
+    return productCategories.includes(pageCategory);
   })
   .forEach(function (product) {
     const card = document.createElement("article");

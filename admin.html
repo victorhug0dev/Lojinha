@@ -20,12 +20,7 @@
       </div>
       <img src="images/logo-lojinha.png" alt="Logo da Lojinha" class="logo" />
     </header>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="fritos.html">Fritos</a>
-      <a href="assados.html">Assados</a>
-      <a href="combos.html">Combos</a>
-    </nav>
+    <nav></nav>
 
     <h2>Painel Admin</h2>
 
@@ -45,10 +40,10 @@
         Nome do produto
         <input type="text" id="product-name" placeholder="Ex.: Coxinha" />
       </label>
-      <label>
-        Categoria
-        <select id="product-category"></select>
-      </label>
+      <div>
+        <p class="form-label">Categorias do produto</p>
+        <div id="product-categories"></div>
+      </div>
       <label>
         Descrição
         <input
@@ -109,6 +104,7 @@
       </div>
     </div>
 
+    <script src="menu.js"></script>
     <script src="admin.js"></script>
   </body>
 </html>

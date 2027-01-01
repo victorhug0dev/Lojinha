@@ -974,3 +974,38 @@ footer p:first-child {
   gap: 20px;
   justify-content: center;
 }
+.form-label {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+#product-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e2f2e7;
+  color: #1a5c29;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-category-title {
+  margin: 28px 0 14px;
+  color: #1a7f37;
+  font-size: 22px;
+}
+
+.admin-category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
