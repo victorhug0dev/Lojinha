@@ -1,7 +1,8 @@
-const savedProducts = localStorage.getItem("lojinha-products");
+const savedProductsLoja = localStorage.getItem("lojinha-products");
+const savedCategoriesLoja = localStorage.getItem("lojinha-categories");
 
-const products = savedProducts
-  ? JSON.parse(savedProducts)
+const lojaProducts = savedProductsLoja
+  ? JSON.parse(savedProductsLoja)
   : [
       {
         name: "Coxinha",
@@ -24,13 +25,81 @@ const products = savedProducts
         price: 6,
         image: "images/kibe.jpg",
       },
+      {
+        name: "Esfiha",
+        category: "assados",
+        description: "Carne, Frango",
+        price: 7,
+        image: "images/esfiha.jpg",
+      },
+      {
+        name: "Empada",
+        category: "assados",
+        description: "Frango",
+        price: 8,
+        image: "images/empada.jpg",
+      },
+      {
+        name: "Pão de queijo",
+        category: "assados",
+        description: "Queijo",
+        price: 5,
+        image: "images/pao-de-queijo.jpg",
+      },
+      {
+        name: "Combo Coxinha",
+        category: "combos",
+        description: "Coxinha + refrigerante",
+        price: 12,
+        image: "images/combo-coxinha.jpg",
+      },
+      {
+        name: "Combo Pastel",
+        category: "combos",
+        description: "Pastel + suco",
+        price: 16,
+        image: "images/combo-pastel.jpg",
+      },
+      {
+        name: "Combo Família",
+        category: "combos",
+        description: "10 salgados variados + refri 2L",
+        price: 45,
+        image: "images/combo-familia.jpg",
+      },
     ];
+
+const lojaCategories = savedCategoriesLoja
+  ? JSON.parse(savedCategoriesLoja)
+  : [
+      { value: "fritos", label: "Fritos" },
+      { value: "assados", label: "Assados" },
+      { value: "combos", label: "Combos" },
+    ];
+
+// Qual categoria esta página mostra?
+let pageCategory = new URLSearchParams(window.location.search).get("c");
+
+if (!pageCategory) {
+  const fileName = window.location.pathname.split("/").pop();
+  pageCategory = fileName.replace(".html", "");
+}
+
+const categoryInfo = lojaCategories.find(function (category) {
+  return category.value === pageCategory;
+});
+
+const titleBox = document.getElementById("category-title");
+if (titleBox && categoryInfo) {
+  titleBox.textContent = categoryInfo.label;
+  document.title = categoryInfo.label + " - Lojinha";
+}
 
 const productGrid = document.getElementById("product-grid");
 
-products
+lojaProducts
   .filter(function (product) {
-    return product.category === "fritos";
+    return product.category === pageCategory;
   })
   .forEach(function (product) {
     const card = document.createElement("article");

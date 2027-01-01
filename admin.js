@@ -132,6 +132,41 @@ function renderCategoryOptions() {
     option.textContent = category.label;
     select.appendChild(option);
   });
+
+  const categoryList = document.getElementById("category-list");
+  categoryList.innerHTML = "";
+
+  categories.forEach(function (category, index) {
+    const chip = document.createElement("span");
+    chip.className = "category-chip";
+    chip.textContent = category.label;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "✕";
+    deleteButton.className = "category-delete";
+    deleteButton.addEventListener("click", function () {
+      const hasProducts = products.some(function (product) {
+        return product.category === category.value;
+      });
+
+      if (hasProducts) {
+        alert(
+          "Não dá pra excluir " +
+            category.label +
+            ": ainda tem produto nessa categoria.",
+        );
+        return;
+      }
+
+      categories.splice(index, 1);
+      saveCategories();
+      renderCategoryOptions();
+    });
+
+    chip.appendChild(deleteButton);
+    categoryList.appendChild(chip);
+  });
 }
 
 renderCategoryOptions();
@@ -166,6 +201,44 @@ categoryForm.addEventListener("submit", function (event) {
 
 let editingIndex = null;
 let pendingDeleteIndex = null;
+let selectedImage = null;
+
+document
+  .getElementById("product-image")
+  .addEventListener("change", function (event) {
+    const file = event.target.files[0];
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+      const img = new Image();
+
+      img.onload = function () {
+        const canvas = document.createElement("canvas");
+        const maxSize = 600;
+        const scale = Math.min(1, maxSize / img.width);
+
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        selectedImage = canvas.toDataURL("image/jpeg", 0.8);
+
+        const imagePreview = document.getElementById("image-preview");
+        imagePreview.src = selectedImage;
+        imagePreview.style.display = "block";
+      };
+
+      img.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
 
 function renderProducts() {
   productList.innerHTML = "";
@@ -194,6 +267,7 @@ function renderProducts() {
     editButton.className = "edit-button";
     editButton.addEventListener("click", function () {
       editingIndex = index;
+      selectedImage = null;
       document.getElementById("product-name").value = product.name;
       document.getElementById("product-category").value = product.category;
       document.getElementById("product-description").value =
@@ -237,16 +311,20 @@ productForm.addEventListener("submit", function (event) {
       category: category,
       description: description,
       price: price,
-      image: "images/coxinha.jpg",
+      image: selectedImage || "images/coxinha.jpg",
     });
   } else {
     products[editingIndex].name = name;
     products[editingIndex].category = category;
     products[editingIndex].description = description;
     products[editingIndex].price = price;
+    if (selectedImage) {
+      products[editingIndex].image = selectedImage;
+    }
     editingIndex = null;
   }
 
+  selectedImage = null;
   renderProducts();
   saveProducts();
   productForm.reset();

@@ -910,3 +910,67 @@ footer p:first-child {
 .card-controls {
   margin-top: auto;
 }
+#category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e2f2e7;
+  color: #1a5c29;
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.category-delete {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: #d32f2f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#login-section,
+#product-form,
+#category-form {
+  max-width: 440px;
+  margin: 20px auto;
+  padding: 26px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  flex-direction: column;
+  gap: 14px;
+}
+
+#login-section h2,
+#product-form h2,
+#category-form h2 {
+  margin: 0;
+  text-align: center;
+  color: #1a7f37;
+  font-size: 22px;
+}
+
+#admin-products {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+#product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
